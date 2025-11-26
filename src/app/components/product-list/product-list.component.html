@@ -1,0 +1,153 @@
+<!-- Featured Products Section -->
+<section class="featured-products py-5 bg-light" *ngIf="featuredProducts.length > 0">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <!-- <h3 class="fw-bold">Featured Products</h3> -->
+      <a href="#" class="text-warning text-decoration-none fw-semibold">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3" *ngFor="let product of featuredProducts.slice(0, 4)">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promo-banner py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h2 class="text-white fw-bold mb-3">Get 5% Cash Back on $200</h2>
+        <p class="text-white mb-4">Shopping is a bit of a relaxing hobby for me, which is sometimes troubling for the bank balance.</p>
+        <button class="btn btn-warning btn-lg px-4 rounded-pill">
+          Learn More <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+      </div>
+      <div class="col-md-4 text-center d-none d-md-block">
+        <i class="bi bi-gift fs-1 text-white" style="font-size: 8rem;"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- All Products Section -->
+<section class="all-products py-5 bg-white">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">
+          {{ selectedCategory === 'all' ? 'All Products' : 'Filtered Products' }}
+        </h3>
+        <p class="text-muted mb-0">{{ filteredProducts.length }} Products Found</p>
+      </div>
+      <div class="d-flex gap-2 align-items-center">
+        <label class="text-muted small mb-0 d-none d-md-block">Sort by:</label>
+        <select class="form-select form-select-sm" style="width: auto;">
+          <option>Latest</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Most Popular</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="text-center py-5" *ngIf="isLoading">
+      <div class="spinner-border text-warning" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-3 text-muted">Loading products...</p>
+    </div>
+
+    <!-- No Products Found -->
+    <div class="text-center py-5" *ngIf="!isLoading && filteredProducts.length === 0">
+      <i class="bi bi-inbox fs-1 text-muted"></i>
+      <p class="mt-3 text-muted">No products found in this category.</p>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4" *ngIf="!isLoading && filteredProducts.length > 0">
+      <div class="col-6 col-md-4 col-lg-3" *ngFor="let product of filteredProducts">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    </div>
+
+    <!-- Load More Button -->
+    <div class="text-center mt-5" *ngIf="!isLoading && filteredProducts.length > 8">
+      <button class="btn btn-outline-warning btn-lg px-5 rounded-pill">
+        Load More Products
+      </button>
+    </div>
+  </div>
+</section>
+<section class="features-section py-4 bg-white">
+  <div class="container">
+    <div class="row g-4 ps-5">
+      <div class="col-md-3 col-sm-6">
+        <div class="d-flex align-items-center">
+          <div class="feature-icon me-3">
+            <i class="bi bi-truck fs-2 text-secondary"></i>
+          </div>
+          <div>
+            <h6 class="mb-0 fw-semibold">Free Shipping</h6>
+            <small class="text-muted">For invoices over $1.500</small>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-md-3 col-sm-6">
+        <div class="d-flex align-items-center">
+          <div class="feature-icon me-3">
+            <i class="bi bi-award fs-2 text-secondary"></i>
+          </div>
+          <div>
+            <h6 class="mb-0 fw-semibold">24 Hours Return</h6>
+            <small class="text-muted">100% money-back guarantee</small>
+          </div>
+        </div>
+      </div> -->
+      <div class="col-md-3 col-sm-6">
+        <div class="d-flex align-items-center">
+          <div class="feature-icon me-3">
+            <i class="bi bi-credit-card fs-2 text-secondary"></i>
+          </div>
+          <div>
+            <h6 class="mb-0 fw-semibold">Cash Back</h6>
+            <small class="text-muted">When paying for products via Dasun Wallet</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="d-flex align-items-center">
+          <div class="feature-icon me-3">
+            <i class="bi bi-headset fs-2 text-secondary"></i>
+          </div>
+          <div>
+            <h6 class="mb-0 fw-semibold">24/7 Support</h6>
+            <small class="text-muted">When something goes wrong</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promotional Banner -->
+<!-- <section class="promo-banner py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h2 class="text-white fw-bold mb-3">Get 5% Cash Back on $200</h2>
+        <p class="text-white mb-4">Shopping is a bit of a relaxing hobby for me, which is sometimes troubling for the bank balance.</p>
+        <button class="btn btn-warning btn-lg px-4 rounded-pill">
+          Learn More <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+      </div>
+      <div class="col-md-4 text-center d-none d-md-block">
+        <i class="bi bi-gift fs-1 text-white" style="font-size: 8rem;"></i>
+      </div>
+    </div>
+  </div>
+</section> -->

@@ -1,0 +1,62 @@
+/* You can add global styles to this file, and also import other style files */
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #191c1f;
+  background-color: #f8f9fa;
+  line-height: 1.6;
+}
+
+main {
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #fa8232;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e67429;
+}
+
+/* Utility Classes */
+.text-primary {
+  color: #fa8232 !important;
+}
+
+.bg-primary {
+  background-color: #fa8232 !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Smooth Transitions */
+button,
+a,
+.card,
+.product-card {
+  transition: all 0.3s ease;
+}

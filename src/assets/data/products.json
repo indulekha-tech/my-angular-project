@@ -1,0 +1,204 @@
+{
+  "categories": [
+    {
+      "id": "smartwatch",
+      "name": "Smart Wearable",
+      "icon": "bi-smartwatch"
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "icon": "bi-laptop"
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "icon": "bi-heart-pulse"
+    },
+    {
+      "id": "vitamins",
+      "name": "Vitamins",
+      "icon": "bi-capsule"
+    },
+    {
+      "id": "essentials",
+      "name": "Essentials",
+      "icon": "bi-basket"
+    },
+    {
+      "id": "food",
+      "name": "Food",
+      "icon": "bi-cup-straw"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "HAND WATCH ROSSINI",
+      "category": "smartwatch",
+      "price": 1099,
+      "originalPrice": 1299,
+      "discount": 15,
+      "image": "assets/images/watch.jpg",
+      "rating": 4.5,
+      "reviews": 145,
+      "inStock": true,
+      "featured": true,
+      "badge": "-15 %"
+    },
+    {
+      "id": 2,
+      "name": "Apple iPhone 14 Pro 512GB Gold (MQ233)",
+      "category": "technology",
+      "price": 2535,
+      "originalPrice": 2800,
+      "discount": 10,
+      "image": "assets/images/iphone.jpg",
+      "rating": 4.8,
+      "reviews": 320,
+      "inStock": true,
+      "featured": true,
+      "badge": "Favorite"
+    },
+    {
+      "id": 3,
+      "name": "4K UHD LED Smart TV with Chromecast Built-in",
+      "category": "technology",
+      "price": 865,
+      "originalPrice": 1200,
+      "discount": 28,
+      "image": "assets/images/tv.jpg",
+      "rating": 4.3,
+      "reviews": 89,
+      "inStock": true,
+      "featured": false,
+      "badge": "-15 %"
+    },
+    {
+      "id": 4,
+      "name": "Sony DSCHX8 High Zoom Point & Shoot Camera",
+      "category": "technology",
+      "price": 1289,
+      "originalPrice": 1500,
+      "discount": 14,
+      "image": "assets/images/camera.jpg",
+      "rating": 4.6,
+      "reviews": 156,
+      "inStock": true,
+      "featured": false,
+      "badge": null
+    },
+    {
+      "id": 5,
+      "name": "Dell Optiplex 7000x7480 All-in-One Computer Monitor",
+      "category": "technology",
+      "price": 299,
+      "originalPrice": 450,
+      "discount": 34,
+      "image": "assets/images/monitor.jpg",
+      "rating": 4.4,
+      "reviews": 78,
+      "inStock": true,
+      "featured": false,
+      "badge": null
+    },
+    {
+      "id": 6,
+      "name": "TOZO T6 True Wireless Earbuds Bluetooth",
+      "category": "technology",
+      "price": 70,
+      "originalPrice": 100,
+      "discount": 30,
+      "image": "assets/images/earbuds.jpg",
+      "rating": 4.2,
+      "reviews": 234,
+      "inStock": true,
+      "featured": true,
+      "badge": "New"
+    },
+    {
+      "id": 7,
+      "name": "Samsung Electronics Samsung Galaxy S21 5G",
+      "category": "technology",
+      "price": 2300,
+      "originalPrice": 2600,
+      "discount": 12,
+      "image": "assets/images/samsung.jpg",
+      "rating": 4.7,
+      "reviews": 445,
+      "inStock": true,
+      "featured": false,
+      "badge": null
+    },
+    {
+      "id": 8,
+      "name": "Amazon Basics High-Speed HDMI Cable",
+      "category": "technology",
+      "price": 360,
+      "originalPrice": 400,
+      "discount": 10,
+      "image": "assets/images/cable.jpg",
+      "rating": 4.1,
+      "reviews": 567,
+      "inStock": true,
+      "featured": false,
+      "badge": null
+    },
+    {
+      "id": 9,
+      "name": "Portable Washing Machine, 11lbs capacity",
+      "category": "essentials",
+      "price": 80,
+      "originalPrice": 120,
+      "discount": 33,
+      "image": "assets/images/washing.jpg",
+      "rating": 4.0,
+      "reviews": 92,
+      "inStock": true,
+      "featured": false,
+      "badge": "-15 %"
+    },
+    {
+      "id": 10,
+      "name": "Vitamins & Supplements",
+      "category": "vitamins",
+      "price": 45,
+      "originalPrice": 60,
+      "discount": 25,
+      "image": "assets/images/vitamins.jpg",
+      "rating": 4.5,
+      "reviews": 189,
+      "inStock": true,
+      "featured": false,
+      "badge": "Favorite"
+    },
+    {
+      "id": 11,
+      "name": "Organic Face Moisturizer Cream",
+      "category": "health",
+      "price": 35,
+      "originalPrice": 50,
+      "discount": 30,
+      "image": "assets/images/cream.jpg",
+      "rating": 4.6,
+      "reviews": 312,
+      "inStock": true,
+      "featured": false,
+      "badge": null
+    },
+    {
+      "id": 12,
+      "name": "Fresh Organic Fruits Pack",
+      "category": "food",
+      "price": 25,
+      "originalPrice": 35,
+      "discount": 29,
+      "image": "assets/images/fruits.jpg",
+      "rating": 4.8,
+      "reviews": 156,
+      "inStock": true,
+      "featured": false,
+      "badge": "Fresh"
+    }
+  ]
+}

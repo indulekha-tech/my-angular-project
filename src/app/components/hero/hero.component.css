@@ -1,0 +1,60 @@
+.hero-banner {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.hero-banner:hover {
+  transform: translateY(-5px);
+}
+
+.promo-card {
+  min-height: 140px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.promo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.btn-warning {
+  background-color:rgb(140, 210, 36);;
+  border-color: rgb(140, 210, 36);;
+  transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+  background-color: rgb(140, 210, 36);;
+  border-color: rgb(140, 210, 36);;
+  transform: translateX(5px);
+}
+
+.feature-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  border-radius: 50%;
+}
+
+.features-section {
+  border-top: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    min-height: 300px;
+  }
+
+  .hero-banner .display-4 {
+    font-size: 2rem;
+  }
+
+  .promo-card {
+    min-height: auto;
+  }
+}

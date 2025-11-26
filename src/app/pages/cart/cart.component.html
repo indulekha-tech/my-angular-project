@@ -1,0 +1,219 @@
+<div class="cart-page bg-light py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Shopping Cart</li>
+      </ol>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold">Shopping Cart</h2>
+      <button class="btn btn-outline-danger btn-sm" (click)="clearCart()" *ngIf="cartItems.length > 0">
+        <i class="bi bi-trash"></i> Clear Cart
+      </button>
+    </div>
+
+    <!-- Empty Cart -->
+    <div class="text-center py-5" *ngIf="cartItems.length === 0">
+      <div class="empty-cart-icon mb-4">
+        <i class="bi bi-cart-x" style="font-size: 5rem; color: #ccc;"></i>
+      </div>
+      <h4 class="mb-3">Your cart is empty</h4>
+      <p class="text-muted mb-4">Looks like you haven't added anything to your cart yet.</p>
+      <a routerLink="/" class="btn btn-warning btn-lg px-5 rounded-pill">
+        <i class="bi bi-shop me-2"></i> Start Shopping
+      </a>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="row g-4" *ngIf="cartItems.length > 0">
+      <!-- Cart Items List -->
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-0">
+            <!-- Cart Header (Desktop) -->
+            <div class="cart-header bg-light p-3 d-none d-md-flex">
+              <div class="col-md-5">Product</div>
+              <div class="col-md-2 text-center">Price</div>
+              <div class="col-md-3 text-center">Quantity</div>
+              <div class="col-md-2 text-end">Subtotal</div>
+            </div>
+
+            <!-- Cart Items -->
+            <div class="cart-items">
+              <div class="cart-item p-3 border-bottom" *ngFor="let item of cartItems">
+                <div class="row align-items-center">
+                  <!-- Product Info -->
+                  <div class="col-md-5 mb-3 mb-md-0">
+                    <div class="d-flex align-items-center">
+                      <img 
+                        [src]="item.product.image" 
+                        [alt]="item.product.name" 
+                        class="img-thumbnail me-3"
+                        style="width: 80px; height: 80px; object-fit: contain;"
+                        onerror="this.src='assets/images/placeholder.jpg'">
+                      <div>
+                        <h6 class="mb-1">{{ item.product.name }}</h6>
+                        <small class="text-muted">SKU: {{ item.product.id }}</small>
+                        <div class="d-md-none mt-2">
+                          <span class="fw-bold text-primary">${{ item.product.price }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Price (Desktop) -->
+                  <div class="col-md-2 text-center d-none d-md-block">
+                    <span class="fw-bold">${{ item.product.price }}</span>
+                  </div>
+
+                  <!-- Quantity -->
+                  <div class="col-md-3">
+                    <div class="d-flex align-items-center justify-content-center justify-content-md-center gap-2">
+                      <div class="input-group" style="max-width: 130px;">
+                        <button 
+                          class="btn btn-outline-secondary btn-sm" 
+                          type="button"
+                          (click)="updateQuantity(item.product.id, -1)">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <input 
+                          type="text" 
+                          class="form-control form-control-sm text-center" 
+                          [value]="item.quantity"
+                          readonly>
+                        <button 
+                          class="btn btn-outline-secondary btn-sm" 
+                          type="button"
+                          (click)="updateQuantity(item.product.id, 1)">
+                          <i class="bi bi-plus"></i>
+                        </button>
+                      </div>
+                      <button 
+                        class="btn btn-outline-danger btn-sm ms-2" 
+                        (click)="removeItem(item.product.id)"
+                        title="Remove item">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Subtotal -->
+                  <div class="col-md-2 text-end">
+                    <span class="fw-bold fs-5 text-primary">
+                      ${{ (item.product.price * item.quantity).toFixed(2) }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Continue Shopping Button -->
+            <div class="p-3">
+              <a routerLink="/" class="btn btn-outline-warning">
+                <i class="bi bi-arrow-left me-2"></i> Continue Shopping
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+          <div class="card-body">
+            <h5 class="fw-bold mb-4">Order Summary</h5>
+
+            <!-- Summary Items -->
+            <div class="summary-item d-flex justify-content-between mb-3">
+              <span class="text-muted">Subtotal ({{ cartItems.length }} items)</span>
+              <span class="fw-semibold">${{ getSubtotal().toFixed(2) }}</span>
+            </div>
+
+            <div class="summary-item d-flex justify-content-between mb-3">
+              <span class="text-muted">Shipping</span>
+              <span class="fw-semibold">
+                {{ shippingCost === 0 ? 'Free' : '$' + shippingCost.toFixed(2) }}
+              </span>
+            </div>
+
+            <div class="summary-item d-flex justify-content-between mb-3">
+              <span class="text-muted">Tax (8%)</span>
+              <span class="fw-semibold">${{ tax.toFixed(2) }}</span>
+            </div>
+
+            <hr>
+
+            <div class="summary-item d-flex justify-content-between mb-4">
+              <span class="fw-bold fs-5">Total</span>
+              <span class="fw-bold fs-5 text-warning">${{ getGrandTotal().toFixed(2) }}</span>
+            </div>
+
+            <!-- Coupon Code -->
+            <div class="mb-3">
+              <div class="input-group">
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  placeholder="Coupon code">
+                <button class="btn btn-outline-secondary" type="button">
+                  Apply
+                </button>
+              </div>
+            </div>
+
+            <!-- Checkout Button -->
+            <button class="btn btn-warning w-100 btn-lg rounded-pill mb-2">
+              <i class="bi bi-lock me-2"></i> Proceed to Checkout
+            </button>
+
+            <div class="text-center">
+              <small class="text-muted">
+                <i class="bi bi-shield-check me-1"></i>
+                Secure Checkout
+              </small>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="mt-4 pt-3 border-top text-center">
+              <small class="text-muted d-block mb-2">We Accept</small>
+              <div class="d-flex justify-content-center gap-2">
+                <i class="bi bi-credit-card fs-4 text-muted"></i>
+                <i class="bi bi-paypal fs-4 text-muted"></i>
+                <i class="bi bi-wallet2 fs-4 text-muted"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits -->
+        <div class="card border-0 shadow-sm mt-3">
+          <div class="card-body">
+            <h6 class="fw-bold mb-3">Benefits</h6>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <small>Free shipping on orders over $100</small>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <small>30-day return policy</small>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <small>Secure payment</small>
+              </li>
+              <li>
+                <i class="bi bi-check-circle text-success me-2"></i>
+                <small>24/7 customer support</small>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

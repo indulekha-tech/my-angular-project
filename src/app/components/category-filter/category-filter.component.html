@@ -1,0 +1,38 @@
+<section class="category-section py-5 bg-white">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="fw-bold">Shop by Categories</h3>
+      <a href="#" class="text-warning text-decoration-none fw-semibold">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-3">
+      <!-- All Products Category -->
+      <!-- <div class="col-6 col-md-4 col-lg-2">
+        <div 
+          class="category-card text-center p-4 rounded border h-100 cursor-pointer"
+          [class.active]="selectedCategory === 'all'"
+          (click)="selectCategory('all')">
+          <div class="category-icon mb-3">
+            <i class="bi bi-grid-3x3-gap fs-1"></i>
+          </div>
+          <h6 class="mb-0">All Products</h6>
+        </div>
+      </div> -->
+
+      <!-- Dynamic Categories -->
+      <div class="col-6 col-md-4 col-lg-2" *ngFor="let category of categories">
+        <div 
+          class="category-card text-center p-4 rounded border h-100 cursor-pointer"
+          [class.active]="selectedCategory === category.id"
+          (click)="selectCategory(category.id)">
+          <div class="category-icon mb-3">
+            <i [class]="category.icon + ' fs-1'"></i>
+          </div>
+          <h6 class="mb-0">{{ category.name }}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+<div class="product-card border rounded p-3 h-100 position-relative">
+  <!-- Badge -->
+  <span class="badge position-absolute top-0 start-0 m-2" 
+        [ngClass]="getBadgeClass()" 
+        *ngIf="product.badge">
+    {{ product.badge }}
+  </span>
+
+  <!-- Wishlist Icon -->
+  <button class="btn btn-sm btn-light position-absolute top-0 end-0 m-2 rounded-circle wishlist-btn">
+    <i class="bi bi-heart"></i>
+  </button>
+
+  <!-- Product Image -->
+  <div class="product-image text-center mb-3">
+    <img [src]="product.image" 
+         [alt]="product.name" 
+         class="img-fluid" 
+         style="max-height: 200px; object-fit: contain;"
+         onerror="this.src='assets/images/placeholder.jpg'">
+  </div>
+
+  <!-- Product Info -->
+  <div class="product-info">
+    <!-- Rating -->
+    <div class="rating mb-2">
+      <span *ngFor="let star of getStarArray()">
+        <i class="bi" 
+           [ngClass]="{
+             'bi-star-fill text-warning': isStarFilled(star),
+             'bi-star-half text-warning': isStarHalf(star),
+             'bi-star text-warning': !isStarFilled(star) && !isStarHalf(star)
+           }"></i>
+      </span>
+      <span class="text-muted ms-2 small">({{ product.reviews }})</span>
+    </div>
+
+    <!-- Product Name -->
+    <h6 class="product-name mb-2">{{ product.name }}</h6>
+
+    <!-- Price -->
+    <div class="price-section mb-3">
+      <span class="current-price fw-bold fs-5 text-primary">${{ product.price }}</span>
+      <span class="original-price text-muted text-decoration-line-through ms-2" *ngIf="product.originalPrice">
+        ${{ product.originalPrice }}
+      </span>
+      <span class="discount-badge badge bg-warning text-dark ms-2" *ngIf="product.discount">
+        -{{ product.discount }}%
+      </span>
+    </div>
+
+    <!-- Add to Cart Button -->
+    <button 
+      class="btn btn-warning w-100 rounded-pill"
+      [class.btn-success]="isAddedToCart"
+      (click)="addToCart()"
+      [disabled]="!product.inStock">
+      <i class="bi" [ngClass]="isAddedToCart ? 'bi-check-circle' : 'bi-cart-plus'"></i>
+      {{ isAddedToCart ? 'Added to Cart' : 'Add to Cart' }}
+    </button>
+
+    <!-- Out of Stock -->
+    <div class="text-center text-danger small mt-2" *ngIf="!product.inStock">
+      Out of Stock
+    </div>
+  </div>
+</div>

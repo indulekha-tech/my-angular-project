@@ -1,0 +1,83 @@
+.newsletter-section .input-group .form-control {
+  border-right: none;
+  padding: 0.7rem 1rem;
+}
+
+.newsletter-section .input-group .form-control:focus {
+  box-shadow: none;
+  border-color: #ced4da;
+}
+
+.newsletter-section .btn-warning {
+  background-color: rgb(140, 210, 36);
+  border-color: rgb(140, 210, 36);
+  color: white;
+  font-weight: 600;
+}
+
+.newsletter-section .btn-warning:hover {
+  background-color: rgb(140, 210, 36);
+  border-color: rgb(140, 210, 36);
+}
+
+.footer {
+  background-color: #191c1f;
+}
+
+.footer a {
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: rgb(140, 210, 36) !important;
+}
+
+.footer .badge {
+  background-color: #2a2d30 !important;
+  padding: 0.4rem 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footer .badge:hover {
+  background-color: rgb(140, 210, 36) !important;
+  transform: translateY(-2px);
+}
+
+.footer .list-unstyled a:hover {
+  text-decoration: underline !important;
+}
+
+.footer i {
+  transition: all 0.3s ease;
+}
+
+.footer a:hover i {
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  .footer .col-lg-3,
+  .footer .col-lg-2 {
+    text-align: center;
+  }
+
+  .footer .list-unstyled {
+    padding-left: 0;
+  }
+
+  .newsletter-section .input-group {
+    flex-direction: column;
+  }
+
+  .newsletter-section .input-group .form-control,
+  .newsletter-section .input-group .btn {
+    width: 100%;
+    border-radius: 0.25rem !important;
+  }
+
+  .newsletter-section .input-group .btn {
+    margin-top: 0.5rem;
+  }
+}
